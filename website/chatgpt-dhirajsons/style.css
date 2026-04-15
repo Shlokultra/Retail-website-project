@@ -1,0 +1,73 @@
+body {
+  margin: 0;
+  font-family: 'DM Sans';
+  background: #f4f4f4;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: #2d6a4f;
+  color: white;
+}
+
+.navbar span {
+  color: #ffd166;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 80px;
+  background: #d8f3dc;
+}
+
+.hero span {
+  color: #2d6a4f;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #2d6a4f;
+  color: white;
+  cursor: pointer;
+}
+
+.marquee {
+  background: #2d6a4f;
+  color: white;
+  padding: 10px;
+  text-align: center;
+}
+
+#products {
+  padding: 40px;
+}
+
+.filters button {
+  margin: 10px;
+}
+
+#product-list {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  width: 200px;
+}
+
+.store {
+  padding: 30px;
+  background: #eee;
+}

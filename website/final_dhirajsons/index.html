@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhiraj Sons — The Mega Store, Surat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;600;700;900&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --crimson: #9B1B30;
+      --crimson-dark: #6B0F20;
+      --gold: #C9973A;
+      --gold-light: #E8C06A;
+      --ivory: #FAF6EE;
+      --ivory-dark: #F0E8D8;
+      --charcoal: #1A1410;
+      --charcoal-mid: #2E2520;
+      --warm-gray: #7A6E65;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.4;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--charcoal); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ─── MARQUEE TICKER ─── */
+    .ticker {
+      background: var(--crimson);
+      color: var(--gold-light);
+      padding: 8px 0;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 28s linear infinite;
+    }
+    .ticker-inner span { margin: 0 3rem; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--charcoal);
+      border-bottom: 1px solid rgba(201,151,58,0.25);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      display: flex; flex-direction: column; line-height: 1;
+    }
+    .nav-logo .logo-main {
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+    }
+    .nav-logo .logo-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.65rem;
+      color: var(--warm-gray);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex; gap: 2.5rem; list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(250,246,238,0.7);
+      text-decoration: none;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transition: transform 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--charcoal);
+      padding: 10px 22px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 92vh;
+      background: var(--charcoal);
+      position: relative;
+      display: flex; align-items: center;
+      overflow: hidden;
+      padding: 0 5%;
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(155,27,48,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 15% 80%, rgba(201,151,58,0.1) 0%, transparent 50%);
+    }
+    .hero-ornament {
+      position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+      width: 480px; height: 480px; opacity: 0.06;
+    }
+    .hero-ornament svg { width: 100%; height: 100%; }
+    .hero-content { position: relative; z-index: 2; max-width: 700px; }
+    .hero-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block; width: 40px; height: 1px;
+      background: var(--gold);
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.2rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1.0;
+      color: var(--ivory);
+      letter-spacing: 0.02em;
+      animation: fadeUp 0.9s 0.1s ease both;
+    }
+    .hero-title span {
+      color: var(--gold);
+      display: block;
+    }
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(250,246,238,0.65);
+      margin-top: 1.5rem;
+      line-height: 1.6;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    .hero-divider {
+      width: 80px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 2rem 0;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 1s 0.4s ease both;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--charcoal);
+      padding: 14px 36px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      border: 2px solid var(--gold);
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--gold-light);
+      letter-spacing: 0.18em;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--ivory);
+      padding: 14px 36px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      text-transform: uppercase;
+      border: 1px solid rgba(250,246,238,0.3);
+      transition: all 0.3s;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+    .hero-badge {
+      position: absolute; right: 8%; bottom: 10%;
+      width: 130px; height: 130px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,151,58,0.4);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      animation: spin-slow 30s linear infinite;
+    }
+    .hero-badge-inner {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      line-height: 1.8;
+    }
+    .hero-badge-year {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── STATS BAR ─── */
+    .stats-bar {
+      background: var(--crimson);
+      padding: 28px 5%;
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-top: 6px;
+    }
+
+    /* ─── SECTION HEADERS ─── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.2;
+    }
+    .section-title.light { color: var(--ivory); }
+    .section-ornament {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1rem; margin-top: 1rem;
+    }
+    .section-ornament span {
+      display: block; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      width: 80px;
+    }
+    .section-ornament i {
+      color: var(--gold); font-style: normal; font-size: 1.2rem;
+    }
+
+    /* ─── DEPARTMENTS ─── */
+    .departments {
+      padding: 7rem 5%;
+      background: var(--ivory);
+    }
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2px;
+    }
+    .dept-card {
+      position: relative;
+      height: 320px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--charcoal-mid);
+    }
+    .dept-card-bg {
+      position: absolute; inset: 0;
+      transition: transform 0.6s ease;
+    }
+    .dept-card:hover .dept-card-bg { transform: scale(1.08); }
+    .dept-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,20,16,0.88) 0%, rgba(26,20,16,0.1) 60%);
+      transition: background 0.4s;
+    }
+    .dept-card:hover .dept-card-overlay {
+      background: linear-gradient(to top, rgba(155,27,48,0.75) 0%, rgba(26,20,16,0.2) 60%);
+    }
+    .dept-card-content {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 2rem 1.5rem;
+    }
+    .dept-icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .dept-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--ivory);
+      letter-spacing: 0.05em;
+    }
+    .dept-count {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      margin-top: 4px;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.35s;
+    }
+    .dept-card:hover .dept-count { opacity: 1; transform: translateY(0); }
+
+    /* Department color themes */
+    .dept-card:nth-child(1) .dept-card-bg { background: linear-gradient(135deg, #1a0a0f, #4a1020); }
+    .dept-card:nth-child(2) .dept-card-bg { background: linear-gradient(135deg, #0a1a10, #104a20); }
+    .dept-card:nth-child(3) .dept-card-bg { background: linear-gradient(135deg, #0a0a1a, #20204a); }
+    .dept-card:nth-child(4) .dept-card-bg { background: linear-gradient(135deg, #1a1a0a, #4a3a10); }
+    .dept-card:nth-child(5) .dept-card-bg { background: linear-gradient(135deg, #1a0a1a, #3a1040); }
+    .dept-card:nth-child(6) .dept-card-bg { background: linear-gradient(135deg, #0a1a1a, #104040); }
+
+    /* Decorative pattern on dept cards */
+    .dept-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 70% 20%, rgba(201,151,58,0.08) 0%, transparent 50%);
+      z-index: 1;
+    }
+    .dept-card-content { z-index: 2; position: absolute; }
+
+    /* ─── FEATURED PRODUCTS ─── */
+    .featured {
+      padding: 7rem 5%;
+      background: var(--charcoal);
+      position: relative;
+      overflow: hidden;
+    }
+    .featured::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--crimson), var(--gold), transparent);
+    }
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .product-card {
+      background: var(--charcoal-mid);
+      border: 1px solid rgba(201,151,58,0.1);
+      padding: 0;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(201,151,58,0.4);
+    }
+    .product-img {
+      height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, var(--charcoal-mid));
+    }
+    .product-info { padding: 1.5rem; }
+    .product-badge {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      background: rgba(155,27,48,0.15);
+      display: inline-block;
+      padding: 3px 10px;
+      margin-bottom: 0.75rem;
+    }
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ivory);
+      line-height: 1.3;
+    }
+    .product-price {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      margin-top: 0.75rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .product-price del {
+      font-size: 0.8rem;
+      color: var(--warm-gray);
+      font-family: 'Jost', sans-serif;
+    }
+    .product-btn {
+      display: block;
+      text-align: center;
+      margin-top: 1rem;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid rgba(201,151,58,0.3);
+      color: var(--gold);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .product-btn:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+      border-color: var(--gold);
+    }
+
+    /* ─── OFFER BANNER ─── */
+    .offer-section {
+      padding: 6rem 5%;
+      background: var(--ivory-dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .offer-card {
+      padding: 4rem 3rem;
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      min-height: 340px;
+    }
+    .offer-card:nth-child(1) {
+      background: var(--crimson-dark);
+    }
+    .offer-card:nth-child(2) {
+      background: var(--charcoal);
+    }
+    .offer-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      border: 60px solid rgba(255,255,255,0.04);
+    }
+    .offer-label {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .offer-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.2;
+    }
+    .offer-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(250,246,238,0.6);
+      margin: 0.75rem 0 1.5rem;
+    }
+    .offer-big-text {
+      position: absolute; top: 1.5rem; right: 2rem;
+      font-family: 'Cinzel', serif;
+      font-size: 5rem;
+      font-weight: 900;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+    }
+
+    /* ─── ABOUT ─── */
+    .about {
+      padding: 8rem 5%;
+      background: var(--ivory);
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-frame {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--charcoal);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-frame::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(155,27,48,0.3), var(--charcoal));
+    }
+    .about-frame-border {
+      position: absolute;
+      top: -16px; right: -16px;
+      bottom: 16px; left: 16px;
+      border: 2px solid var(--gold);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .about-founded {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--crimson);
+      padding: 1.5rem 2rem;
+      font-family: 'Cinzel', serif;
+    }
+    .about-founded-year {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+    .about-founded-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.6);
+      text-transform: uppercase;
+    }
+    .about-text h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .about-text h2 em {
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--crimson);
+    }
+    .about-text p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--warm-gray);
+      line-height: 1.9;
+      margin-top: 1.5rem;
+    }
+    .about-pillars {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; margin-top: 2.5rem;
+    }
+    .pillar {
+      border-left: 2px solid var(--gold);
+      padding-left: 1.25rem;
+    }
+    .pillar-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      letter-spacing: 0.08em;
+    }
+    .pillar-desc {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem;
+      color: var(--warm-gray);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials {
+      padding: 7rem 5%;
+      background: var(--charcoal-mid);
+      position: relative;
+    }
+    .testimonials::before {
+      content: '';
+      position: absolute; top: 0; left: 5%; right: 5%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,151,58,0.4), transparent);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,151,58,0.1);
+      padding: 2rem;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      color: rgba(201,151,58,0.15);
+      position: absolute;
+      top: -0.5rem; left: 1.5rem;
+      line-height: 1;
+    }
+    .testimonial-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: rgba(250,246,238,0.75);
+      line-height: 1.8;
+      margin-top: 1rem;
+    }
+    .testimonial-author {
+      margin-top: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .author-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--crimson);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+    .author-loc {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.68rem;
+      color: var(--warm-gray);
+      margin-top: 2px;
+    }
+    .stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 0.5rem; }
+
+    /* ─── LOCATION ─── */
+    .location-section {
+      padding: 7rem 5%;
+      background: var(--ivory);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .location-map-mock {
+      background: var(--charcoal);
+      border-radius: 0;
+      height: 380px;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(201,151,58,0.2);
+    }
+    .map-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,151,58,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,151,58,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .map-pin {
+      font-size: 3rem; z-index: 2;
+      animation: bounce 2s ease infinite;
+    }
+    .map-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      z-index: 2;
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+    .map-sublabel {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      color: var(--warm-gray);
+      z-index: 2;
+      margin-top: 4px;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .location-info h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      color: var(--charcoal);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .location-details {
+      margin-top: 2rem;
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+    .location-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .location-item-icon {
+      width: 38px; height: 38px;
+      background: var(--crimson);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .location-item-text strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      color: var(--charcoal);
+      letter-spacing: 0.08em;
+    }
+    .location-item-text span {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      color: var(--warm-gray);
+      line-height: 1.5;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--charcoal);
+      padding: 4rem 5% 2rem;
+      border-top: 1px solid rgba(201,151,58,0.2);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-brand .logo-main {
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+    }
+    .footer-brand p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--warm-gray);
+      line-height: 1.7;
+      margin-top: 1rem;
+      max-width: 260px;
+    }
+    .footer-col h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li {
+      margin-bottom: 0.65rem;
+    }
+    .footer-col ul li a {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      color: rgba(250,246,238,0.5);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.72rem;
+      color: rgba(250,246,238,0.3);
+      letter-spacing: 0.05em;
+    }
+    .footer-socials {
+      display: flex; gap: 0.75rem;
+    }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,151,58,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      color: var(--warm-gray);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,151,58,0.08);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hero-badge { display: none; }
+      .hero-ornament { display: none; }
+      .offer-section { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { display: none; }
+      .location-section { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span>✦ Grand Sale — Up to 50% Off</span>
+      <span>✦ New Collection Arrived — Festive Season 2025</span>
+      <span>✦ Free Home Delivery on Orders Above ₹999</span>
+      <span>✦ Visit Us in Surat — The City of Diamonds & Silk</span>
+      <span>✦ Grand Sale — Up to 50% Off</span>
+      <span>✦ New Collection Arrived — Festive Season 2025</span>
+      <span>✦ Free Home Delivery on Orders Above ₹999</span>
+      <span>✦ Visit Us in Surat — The City of Diamonds & Silk</span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <span class="logo-main">DHIRAJ SONS</span>
+      <span class="logo-sub">The Mega Store · Surat</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#departments">Departments</a></li>
+      <li><a href="#featured">Products</a></li>
+      <li><a href="#offers">Offers</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#location">Visit Us</a></li>
+    </ul>
+    <a href="#departments" class="nav-cta">Shop Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-ornament">
+      <svg viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="180" stroke="white" stroke-width="0.5"/>
+        <circle cx="200" cy="200" r="140" stroke="white" stroke-width="0.5"/>
+        <circle cx="200" cy="200" r="100" stroke="white" stroke-width="0.5"/>
+        <polygon points="200,30 370,285 30,285" stroke="white" stroke-width="0.5" fill="none"/>
+        <polygon points="200,370 30,115 370,115" stroke="white" stroke-width="0.5" fill="none"/>
+        <circle cx="200" cy="200" r="8" stroke="white" stroke-width="0.5"/>
+        <line x1="200" y1="20" x2="200" y2="380" stroke="white" stroke-width="0.3"/>
+        <line x1="20" y1="200" x2="380" y2="200" stroke="white" stroke-width="0.3"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Surat's Most Trusted Mega Store</p>
+      <h1 class="hero-title">
+        Dhiraj<br/>
+        <span>Sons</span>
+      </h1>
+      <p class="hero-tagline">
+        Where every family finds its finest —<br/>
+        Quality, variety &amp; value since decades.
+      </p>
+      <div class="hero-divider"></div>
+      <div class="hero-btns">
+        <a href="#departments" class="btn-primary">Explore Departments</a>
+        <a href="#about" class="btn-outline">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-inner">
+        <span>EST.</span>
+        <div class="hero-badge-year">1990</div>
+        <span>SURAT</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number">50,000+</div>
+      <div class="stat-label">Products</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">35+</div>
+      <div class="stat-label">Years of Trust</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1 Lakh+</div>
+      <div class="stat-label">Happy Families</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">6</div>
+      <div class="stat-label">Departments</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">5★</div>
+      <div class="stat-label">Customer Rating</div>
+    </div>
+  </div>
+
+  <!-- DEPARTMENTS -->
+  <section class="departments" id="departments">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Browse By Category</p>
+      <h2 class="section-title">Our Departments</h2>
+      <div class="section-ornament">
+        <span></span><i>✦</i><span></span>
+      </div>
+    </div>
+    <div class="dept-grid">
+      <div class="dept-card reveal">
+        <div class="dept-card-bg"></div>
+        <div class="dept-card-overlay"></div>
+        <div class="dept-card-content">
+          <span class="dept-icon">👗</span>
+          <div class="dept-name">Clothing &amp; Fashion</div>
+          <div class="dept-count">2,000+ styles</div>
+        </div>
+      </div>
+      <div class="dept-card reveal">
+        <div class="dept-card-bg"></div>
+        <div class="dept-card-overlay"></div>
+        <div class="dept-card-content">
+          <span class="dept-icon">🏠</span>
+          <div class="dept-name">Home &amp; Living</div>
+          <div class="dept-count">5,000+ items</div>
+        </div>
+      </div>
+      <div class="dept-card reveal">
+        <div class="dept-card-bg"></div>
+        <div class="dept-card-overlay"></div>
+        <div class="dept-card-content">
+          <span class="dept-icon">📱</span>
+          <div class="dept-name">Electronics</div>
+          <div class="dept-count">1,500+ products</div>
+        </div>
+      </div>
+      <div class="dept-card reveal">
+        <div class="dept-card-bg"></div>
+        <div class="dept-card-overlay"></div>
+        <div class="dept-card-content">
+          <span class="dept-icon">🛒</span>
+          <div class="dept-name">Groceries &amp; Daily</div>
+          <div class="dept-count">10,000+ SKUs</div>
+        </div>
+      </div>
+      <div class="dept-card reveal">
+        <div class="dept-card-bg"></div>
+        <div class="dept-card-overlay"></div>
+        <div class="dept-card-content">
+          <span class="dept-icon">💎</span>
+          <div class="dept-name">Jewellery &amp; Accessories</div>
+          <div class="dept-count">800+ designs</div>
+        </div>
+      </div>
+      <div class="dept-card reveal">
+        <div class="dept-card-bg"></div>
+        <div class="dept-card-overlay"></div>
+        <div class="dept-card-content">
+          <span class="dept-icon">🧒</span>
+          <div class="dept-name">Kids &amp; Toys</div>
+          <div class="dept-count">3,000+ products</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="featured" id="featured">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Handpicked For You</p>
+      <h2 class="section-title light">Featured Products</h2>
+      <div class="section-ornament">
+        <span></span><i>✦</i><span></span>
+      </div>
+    </div>
+    <div class="featured-grid">
+      <div class="product-card reveal">
+        <div class="product-img" style="background: linear-gradient(135deg, #1a0a0f, #4a1020);">🥻</div>
+        <div class="product-info">
+          <span class="product-badge">Bestseller</span>
+          <div class="product-name">Surat Silk Saree — Banarasi Zari Weave</div>
+          <div class="product-price">₹2,499 <del>₹3,999</del></div>
+          <a href="#" class="product-btn">Add to Cart</a>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img" style="background: linear-gradient(135deg, #0a0a1a, #20204a);">📱</div>
+        <div class="product-info">
+          <span class="product-badge">New Arrival</span>
+          <div class="product-name">Premium Android Smartphone — 12GB RAM</div>
+          <div class="product-price">₹14,999 <del>₹18,999</del></div>
+          <a href="#" class="product-btn">Add to Cart</a>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img" style="background: linear-gradient(135deg, #0a1a10, #104a20);">🛋️</div>
+        <div class="product-info">
+          <span class="product-badge">Home Picks</span>
+          <div class="product-name">Premium Sofa Set — 5-Seater, Velvet Finish</div>
+          <div class="product-price">₹28,999 <del>₹38,000</del></div>
+          <a href="#" class="product-btn">Add to Cart</a>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img" style="background: linear-gradient(135deg, #1a1a0a, #4a3a10);">💎</div>
+        <div class="product-info">
+          <span class="product-badge">Festive Special</span>
+          <div class="product-name">Gold-Plated Kundan Necklace Set</div>
+          <div class="product-price">₹1,899 <del>₹2,800</del></div>
+          <a href="#" class="product-btn">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER CARDS -->
+  <section class="offer-section" id="offers">
+    <div class="offer-card reveal">
+      <div class="offer-big-text">50%</div>
+      <div class="offer-label">✦ Limited Time Offer</div>
+      <h3 class="offer-title">Grand Festive<br/>Sale Is Live!</h3>
+      <p class="offer-desc">Up to 50% off on clothing, home décor, and accessories.</p>
+      <a href="#departments" class="btn-primary">Shop the Sale</a>
+    </div>
+    <div class="offer-card reveal">
+      <div class="offer-big-text">FREE</div>
+      <div class="offer-label">✦ Exclusive Benefit</div>
+      <h3 class="offer-title">Free Delivery<br/>Across Surat</h3>
+      <p class="offer-desc">Order above ₹999 and we'll deliver straight to your door.</p>
+      <a href="#location" class="btn-outline">Know More</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-visual reveal">
+      <div class="about-frame">
+        🏪
+        <div class="about-frame-border"></div>
+      </div>
+      <div class="about-founded">
+        <div class="about-founded-year">1990</div>
+        <div class="about-founded-label">Est. in Surat</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-eyebrow">Our Story</p>
+      <h2>The Heritage of<br/><em>Dhiraj Sons</em></h2>
+      <p>
+        Born in the heart of Surat — the city of silk, diamonds, and commerce — Dhiraj Sons has been a household name for generations. What started as a modest family store has grown into one of Surat's most-loved mega retail destinations, offering everything a family needs under one grand roof.
+      </p>
+      <p>
+        From the finest Gujarati textiles and ethnic wear to cutting-edge electronics, daily groceries, home furnishings, and children's essentials, we bring unmatched variety at prices that respect your budget.
+      </p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <div class="pillar-title">Quality First</div>
+          <div class="pillar-desc">Every product curated to meet the highest standards.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Unbeatable Value</div>
+          <div class="pillar-desc">Best prices, backed by trusted vendor relationships.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Family Legacy</div>
+          <div class="pillar-desc">Three generations of service to Surat's families.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-title">Surat Proud</div>
+          <div class="pillar-desc">Rooted in our city's spirit of enterprise &amp; warmth.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">What Our Customers Say</p>
+      <h2 class="section-title light">Trusted by Surat</h2>
+      <div class="section-ornament"><span></span><i>✦</i><span></span></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Dhiraj Sons is our family's go-to store for every occasion — be it Diwali shopping or just everyday essentials. The collection and prices are simply unmatched in Surat.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PM</div>
+          <div>
+            <div class="author-name">Priya Mehta</div>
+            <div class="author-loc">Adajan, Surat</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">I have been shopping here for 15 years. The quality of their ethnic wear and sarees is exceptional, and the staff is always so warm and helpful. True Surat pride!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RD</div>
+          <div>
+            <div class="author-name">Raju Desai</div>
+            <div class="author-loc">Katargam, Surat</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">From groceries to electronics to furniture — it's all in one place! We redid our entire home through Dhiraj Sons and couldn't be happier with the service and value.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AS</div>
+          <div>
+            <div class="author-name">Anjali Shah</div>
+            <div class="author-loc">Vesu, Surat</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="location-section" id="location">
+    <div class="location-map-mock reveal">
+      <div class="map-grid"></div>
+      <div class="map-pin">📍</div>
+      <div class="map-label">Dhiraj Sons</div>
+      <div class="map-sublabel">Surat, Gujarat — India</div>
+    </div>
+    <div class="reveal">
+      <p class="section-eyebrow">Find Us</p>
+      <h2 class="location-info" style="font-family:'Cinzel',serif; font-size:clamp(1.8rem,3vw,2.4rem); font-weight:700; line-height:1.2; color:var(--charcoal);">Come Visit Us<br/>in Surat</h2>
+      <div class="location-details">
+        <div class="location-item">
+          <div class="location-item-icon">📍</div>
+          <div class="location-item-text">
+            <strong>Address</strong>
+            <span>Dhiraj Sons Mega Store, Main Road,<br/>Surat, Gujarat — 395001, India</span>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="location-item-icon">🕐</div>
+          <div class="location-item-text">
+            <strong>Store Hours</strong>
+            <span>Monday – Saturday: 9:00 AM – 9:00 PM<br/>Sunday: 10:00 AM – 8:00 PM</span>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="location-item-icon">📞</div>
+          <div class="location-item-text">
+            <strong>Call Us</strong>
+            <span>+91 98765 43210</span>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="location-item-icon">✉️</div>
+          <div class="location-item-text">
+            <strong>Email</strong>
+            <span>contact@dhirajsons.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-main">DHIRAJ SONS</div>
+        <p>Surat's favourite mega store, bringing quality, variety, and value to every household since 1990. Proudly rooted in the spirit of Gujarat.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">Clothing & Fashion</a></li>
+          <li><a href="#">Home & Living</a></li>
+          <li><a href="#">Electronics</a></li>
+          <li><a href="#">Groceries</a></li>
+          <li><a href="#">Jewellery</a></li>
+          <li><a href="#">Kids & Toys</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Story</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Partners</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Dhiraj Sons, Surat. All rights reserved. Made with ❤️ in Gujarat.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">in</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">yt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Smooth nav highlight
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.style.color = link.getAttribute('href') === `#${current}`
+          ? 'var(--gold-light)' : '';
+      });
+    });
+  </script>
+</body>
+</html>

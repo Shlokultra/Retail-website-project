@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhiraj Sons - The Mega Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<nav class="navbar">
+  <h2>Dhiraj<span>Sons</span></h2>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#stores">Stores</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>Your One-Stop <span>Shopping Destination</span></h1>
+  <p>Groceries, fashion, home essentials and more — all under one roof.</p>
+  <button onclick="scrollToProducts()">Shop Now</button>
+</section>
+
+<section class="marquee">
+  <p>🔥 Flat 20% OFF • Weekend Sale • Free Delivery Above ₹999 • Best Deals Everyday 🔥</p>
+</section>
+
+<section id="products">
+  <h2>Our Products</h2>
+  <div class="filters">
+    <button onclick="filterProducts('all')">All</button>
+    <button onclick="filterProducts('Groceries')">Groceries</button>
+    <button onclick="filterProducts('Fashion')">Fashion</button>
+    <button onclick="filterProducts('Home')">Home</button>
+  </div>
+  <div id="product-list"></div>
+</section>
+
+<section id="stores">
+  <h2>Our Stores</h2>
+  <div class="store">
+    <p>Athwalines</p>
+    <p>Vesu</p>
+    <p>Althan</p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>📍 Athwalines, Surat</p>
+  <p>📞 +91 9825800652</p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

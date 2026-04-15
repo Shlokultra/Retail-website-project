@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dhiraj Sons - The Mega Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+Cursor
+<div class="cursor"></div>
+<div class="cursor-follower"></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <a href="#" class="logo">Dhiraj<span>Sons</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#Daily-essential">Daily Essentials</a></li>
+    <li><a href="#Fashion">Fashion</a></li>
+    <li><a href="#hme-kit">Home & Kitchen</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#Stores">Stores</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="search-btn" onclick="toggleSearch()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="cart-btn" onclick="toggleCart()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Search Bar -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search for fresh products..." oninput="searchProducts()"/>
+    <button onclick="toggleSearch()">✕</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+    <li><a href="#categories" onclick="toggleMenu()">Categories</a></li>
+    <li><a href="#products" onclick="toggleMenu()">Products</a></li>
+    <li><a href="#about" onclick="toggleMenu()">About</a></li>
+    <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
+  </ul>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="hero-content">
+    <span class="hero-tag">🌿 Trusted since 1947</span>
+    <h1>Your One-Stop <br><em>Shopping Destination</em><br>in Surat</h1>
+    <p>Groceries, daily essentials, fashion, and home products - everything you need, all under one roof at Dhiraj Sons.</p>
+    <div class="hero-cta">
+      <a href="#products" class="btn-primary">Shop Now</a>
+      <a href="#about" class="btn-ghost">Learn More</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>10,000+</strong><span>Products</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>3+</strong><span>Stores Across surat</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>75+ Years</strong>Trust<span></span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-image-wrap">
+      <div class="produce-ring">
+        <div class="produce-item" style="--i:0">🍅</div>
+        <div class="produce-item" style="--i:1">🥑</div>
+        <div class="produce-item" style="--i:2">🍋</div>
+        <div class="produce-item" style="--i:3">🥦</div>
+        <div class="produce-item" style="--i:4">🍓</div>
+        <div class="produce-item" style="--i:5">🥕</div>
+        <div class="produce-item" style="--i:6">🍇</div>
+        <div class="produce-item" style="--i:7">🌽</div>
+      </div>
+      <div class="hero-basket">🧺</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- Marquee Banner -->
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>Free delivery on orders over ₹500</span>
+    <span>·</span>
+    <span>100% Organic Certified</span>
+    <span>·</span>
+    <span>Fresh every morning</span>
+    <span>·</span>
+    <span>Farm to table in 24hrs</span>
+    <span>·</span>
+    <span>No preservatives ever</span>
+    <span>·</span>
+    <span>Free delivery on orders over ₹500</span>
+    <span>·</span>
+    <span>100% Organic Certified</span>
+    <span>·</span>
+    <span>Fresh every morning</span>
+    <span>·</span>
+    <span>Farm to table in 24hrs</span>
+    <span>·</span>
+    <span>No preservatives ever</span>
+    <span>·</span>
+  </div>
+</div>
+
+<!-- Categories -->
+<section class="categories" id="categories">
+  <div class="section-header">
+    <span class="label">Browse By</span>
+    <h2>Product <em>Categories</em></h2>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card" onclick="filterCategory('Groceries')">
+      <div class="cat-icon">🥬</div>
+      <h3>Groceries</h3>
+      <p>Farm fresh daily</p>
+      <span class="cat-count">48 items</span>
+    </div>
+    <div class="cat-card" onclick="filterCategory('Daily Essentials')">
+      <div class="cat-icon">🍎</div>
+      <h3>Daily Essentials</h3>
+      <p>Seasonal picks</p>
+      <span class="cat-count">36 items</span>
+    </div>
+    <div class="cat-card" onclick="filterCategory('Personal Care')">
+      <div class="cat-icon">🥛</div>
+      <h3>Personal Care</h3>
+      <p>From local farms</p>
+      <span class="cat-count">24 items</span>
+    </div>
+    <div class="cat-card" onclick="filterCategory('Home & Kitchen')">
+      <div class="cat-icon">🍞</div>
+      <h3>Home & Kitchen</h3>
+      <p>Freshly baked</p>
+      <span class="cat-count">18 items</span>
+    </div>
+    <div class="cat-card" onclick="filterCategory('Fashion')">
+      <div class="cat-icon">🌰</div>
+      <h3>Fashion</h3>
+      <p>Healthy choices</p>
+      <span class="cat-count">42 items</span>
+    </div>
+    <div class="cat-card" onclick="filterCategory('Electronics/Appliances')">
+      <div class="cat-icon">🧃</div>
+      <h3>Electronics/Appliances</h3>
+      <p>Natural juices</p>
+      <span class="cat-count">30 items</span>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+  <div class="section-header">
+    <span class="label">Our Selection</span>
+    <h2>Fresh <em>Products</em></h2>
+  </div>
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCategory('all')">All</button>
+    <button class="filter-btn" onclick="filterCategory('vegetables')">Vegetables</button>
+    <button class="filter-btn" onclick="filterCategory('fruits')">Fruits</button>
+    <button class="filter-btn" onclick="filterCategory('dairy')">Dairy</button>
+    <button class="filter-btn" onclick="filterCategory('bakery')">Bakery</button>
+    <button class="filter-btn" onclick="filterCategory('snacks')">Snacks</button>
+    <button class="filter-btn" onclick="filterCategory('beverages')">Beverages</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <div class="feature-card">
+    <div class="feature-icon">🚚</div>
+    <h3>Fast Delivery</h3>
+    <p>Same-day delivery available for orders before 2 PM</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🌱</div>
+    <h3>100% Organic</h3>
+    <p>All products certified organic, no pesticides ever</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">💰</div>
+    <h3>Best Prices</h3>
+    <p>Direct from farms means better prices for you</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🔄</div>
+    <h3>Easy Returns</h3>
+    <p>Not satisfied? 100% money-back guarantee</p>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="about-content">
+    <span class="label">Our Story</span>
+    <h2>Connecting Daily Essentials <em>to Families</em></h2>
+   <p>Dhiraj Sons began as a small family-run store in 1947 and has grown into one of South Gujarat’s most trusted retail chains. With over 16 stores, we provide a wide range of products including groceries, garments, home essentials, and more — all under one roof.</p>
+    <a href="#contact" class="btn-primary">Get in Touch</a>
+  </div>
+  <div class="about-visual">
+    <div class="about-card big">
+      <span>🌾</span>
+      <p>Multiple Stores Across South Gujarat</p>
+    </div>
+    <div class="about-card">
+      <span>👨‍🌾</span>
+      <p>Wide Range of Daily Essentials </p>
+    </div>
+    <div class="about-card">
+      <span>🏆</span>
+      <p>Trusted Since 1947</p>
+    </div>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <h2>Get 20% Off Your <em>First Order</em></h2>
+    <p>Subscribe to our newsletter for exclusive deals and seasonal recipes.</p>
+    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" placeholder="Enter your email address" required/>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <span class="label">Reach Us</span>
+    <h2>Get In <em>Touch</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="info-item">
+        <span class="info-icon">📍</span>
+        <div>
+          <h4>Address</h4>
+          <p>Athwalines, Surat, Gujarat</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">📞</span>
+        <div>
+          <h4>Phone</h4>
+          <p>+91 98258 00652</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">✉️</span>
+        <div>
+          <h4>Email</h4>
+          <p>info@dhirajsons</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">🕐</span>
+        <div>
+          <h4>Hours</h4>
+          <p>Mon–Sat: 7 AM – 9 PM<br>Sun: 8 AM – 6 PM</p>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="submitContact(event)">
+      <div class="form-row">
+        <input type="text" name="name" placeholder="Your Name" required/>
+        <input type="email" name="email" placeholder="Your Email" required/>
+      </div>
+      <input type="text" name="subject" placeholder="Subject" required/>
+      <textarea name="message" placeholder="Your message..." rows="5" required></textarea>
+      <button type="submit" class="btn-primary">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">Dhiraj<span>Sons</span></a>
+      <p>Farm-fresh groceries delivered to your door. Supporting local farmers, one basket at a time.</p>
+      <div class="socials">
+        <a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a><a href="#">▶️</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#about">About Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Customer Care</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Shipping Policy</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#" onclick="filterCategory('vegetables')">Vegetables</a></li>
+        <li><a href="#" onclick="filterCategory('fruits')">Fruits</a></li>
+        <li><a href="#" onclick="filterCategory('dairy')">Dairy & Eggs</a></li>
+        <li><a href="#" onclick="filterCategory('bakery')">Bakery</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 FreshMart. All rights reserved. Made with 💚 in Ahmedabad</p>
+    <p>Accepting: 💳 UPI · Cards · Net Banking · Cash on Delivery</p>
+  </div>
+</footer>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Cart 🧺</h3>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <span>🛒</span>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total:</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <button class="btn-primary" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
